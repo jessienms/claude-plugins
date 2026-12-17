@@ -23,3 +23,4 @@
 | [google-chat-send](plugins/google-chat-send/README.md) | 팀 Google Chat Space로 메시지·알림 전송 — 용도별 named webhook, 중복 전송 방지, webhook 비밀 보호 |
 | [csharp-solid-principles](plugins/csharp-solid-principles/README.md) | C# 예제로 SOLID 원칙(SRP/OCP/LSP/ISP/DIP)을 점검하는 체크리스트 스킬 — 원칙별 위반 예시·리팩터링·감지 패턴 (한국어) |
 | [todo](plugins/todo/README.md) | 프로젝트 로컬 할 일 목록(`.claude/todo/todo.md`) — 목록은 제목만, 완료 항목은 항목당 파일 하나로 백업해 컨텍스트를 아낌. `/todo-list` 로 읽기 전용 패널 제공 |
+| [wezterm-imgview](plugins/wezterm-imgview/README.md) | Claude 가 여는 이미지(스크린샷 등)를 WezTerm 위쪽 분할 창 하나에 띄우고 이전/다음으로 넘겨 봄 — WezTerm 밖에서는 아무 영향 없음 |

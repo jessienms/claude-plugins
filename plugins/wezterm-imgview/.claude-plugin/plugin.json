@@ -1,0 +1,12 @@
+{
+  "name": "wezterm-imgview",
+  "displayName": "WezTerm Image Viewer",
+  "description": "Shows images Claude reads (screenshots, PNGs) in a single WezTerm split pane above the session, with prev/next navigation. Does nothing outside WezTerm.",
+  "version": "1.0.0",
+  "author": {
+    "name": "jessienms"
+  },
+  "repository": "https://github.com/jessienms/claude-plugins",
+  "license": "MIT",
+  "keywords": ["wezterm", "image", "viewer", "screenshot", "imgcat"]
+}

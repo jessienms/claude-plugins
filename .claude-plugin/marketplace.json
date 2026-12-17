@@ -59,6 +59,17 @@
       "homepage": "https://github.com/jessienms/claude-plugins",
       "license": "MIT",
       "tags": ["todo", "checklist", "task", "notes", "workflow"]
+    },
+    {
+      "name": "wezterm-imgview",
+      "source": "./plugins/wezterm-imgview",
+      "description": "Shows images Claude reads (screenshots, PNGs) in a single WezTerm split pane above the session, with prev/next navigation — no effect outside WezTerm",
+      "author": {
+        "name": "jessienms"
+      },
+      "homepage": "https://github.com/jessienms/claude-plugins",
+      "license": "MIT",
+      "tags": ["wezterm", "image", "viewer", "screenshot", "imgcat"]
     }
   ]
 }
