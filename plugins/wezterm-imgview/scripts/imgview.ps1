@@ -22,6 +22,32 @@ function Clear-Input {
     while ([Console]::KeyAvailable) { [void][Console]::ReadKey($true) }
 }
 
+$script:canReadSize = $true
+try { Add-Type -AssemblyName System.Drawing -ErrorAction Stop } catch { $script:canReadSize = $false }
+
+# 원본을 그대로 보내면 큰 스크린샷이 WezTerm 의 GPU 이미지 공간을 크게 차지해
+# 다른 창에 잔상이 남는 일이 있다 — 표시할 픽셀 폭만큼 미리 줄여 보낸다
+function Get-ResizeArgs {
+    param([string]$Path, [int]$Cols)
+    $pane = wezterm cli list --format json | ConvertFrom-Json | Where-Object { "$($_.pane_id)" -eq "$env:WEZTERM_PANE" }
+    if (-not $pane -or -not $pane.size.cols) { return @() }
+    $targetW = [int][Math]::Floor($pane.size.pixel_width / $pane.size.cols * $Cols)
+    if ($targetW -lt 16) { return @() }
+
+    if ($script:canReadSize) {
+        try {
+            $img = [System.Drawing.Image]::FromFile($Path)
+            $w = $img.Width; $h = $img.Height
+            $img.Dispose()
+            if ($w -le $targetW) { return @() }   # 이미 작으면 그대로
+            $targetH = [Math]::Max(1, [int][Math]::Round($h * $targetW / $w))
+            return @('--resize', "${targetW}x${targetH}")
+        } catch { }
+    }
+    # 크기를 못 읽으면 면적 상한만 건다(정사각형 기준)
+    return @('--max-pixels', [string]([long]$targetW * $targetW))
+}
+
 function Show-Current {
     param([string[]]$Items, [int]$Index)
     Clear-Host
@@ -43,7 +69,8 @@ function Show-Current {
     # 폭을 창에 맞추고(비율 유지) 높이는 제한하지 않는다 — 길면 스크롤로 본다
     $cols = [Math]::Max(10, [Console]::WindowWidth - 1)
     # Windows ConPTY 는 줄바꿈을 늦게 내보내 커서가 메뉴 끝에 머물 수 있어 위치를 직접 지정(메뉴 2줄+빈 줄 아래)
-    wezterm imgcat --position 0,3 --width $cols "$path"
+    $imgArgs = @('--position', '0,3', '--width', $cols) + (Get-ResizeArgs $path $cols)
+    wezterm imgcat @imgArgs "$path"
     Clear-Input
 }
 
