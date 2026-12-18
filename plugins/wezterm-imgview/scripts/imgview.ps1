@@ -83,7 +83,9 @@ function Exit-Viewer {
 $items = Read-List
 $index = [Math]::Max(0, $items.Count - 1)
 $stamp = Get-ListStamp
-[Console]::CursorVisible = $false
+# 커서를 숨기지 않는다: Windows ConPTY 는 커서가 숨겨져 있으면 커서 이동을 WezTerm 에 보내지 않는다.
+# 그러면 imgcat 의 이미지가 --position 대신 옛 커서 자리(창 오른쪽 끝)에 박혀 창 폭 밖으로 넘치고,
+# WezTerm 은 넘친 칸을 잘라내지 않아 옆 창 위에 이미지가 드리워진다. 넘친 칸은 Clear-Host 로도 지워지지 않는다.
 
 # 창이 막 분할된 직후엔 크기·ConPTY 상태가 안정되지 않아 첫 그림이 어긋난다 — 잠깐 기다렸다 그리고, 한 번 더 그린다
 Start-Sleep -Milliseconds 700
